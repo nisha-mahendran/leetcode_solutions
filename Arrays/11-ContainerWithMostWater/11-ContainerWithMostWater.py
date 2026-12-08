@@ -1,4 +1,4 @@
-# Last updated: 12/8/2026, 7:32:48 AM
+# Last updated: 12/8/2026, 7:45:47 AM
 1class Solution:
 2    def maxArea(self, height: list[int]) -> int:
 3        n=len(height)
