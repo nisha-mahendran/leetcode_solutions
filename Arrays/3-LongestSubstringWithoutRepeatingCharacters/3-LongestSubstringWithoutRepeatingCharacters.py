@@ -1,18 +1,22 @@
-# Last updated: 12/14/2026, 7:17:22 PM
+# Last updated: 12/15/2026, 6:41:52 AM
 1class Solution:
 2    def lengthOfLongestSubstring(self, s: str) -> int:
-3        longest=0
-4        count=0
-5        n=len(s)
-6        current=set()
+3        n=len(s)
+4        current=set()
+5        longest=0
+6        i=0
 7        j=0
-8        for i in range(n):
-9            while i+j<n and s[i+j] not in current:
-10                current.add(s[i+j])
-11                count+=1
-12                j+=1
-13            longest=max(count,longest)
-14            count=0 
-15            j=0
-16            current=set()
-17        return longest 
+8        while j<n and i<=j :
+9            if s[j] not in current:
+10                current.add(s[j])
+11            else:
+12                while s[j] in current:
+13                    current.remove(s[i])
+14                    i+=1
+15                current.add(s[j])
+16            longest=max(longest,j-i+1)
+17            j+=1
+18        return longest 
+19
+20
+21
