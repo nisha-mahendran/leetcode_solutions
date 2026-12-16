@@ -1,21 +1,17 @@
-# Last updated: 12/16/2026, 7:59:16 AM
+# Last updated: 12/16/2026, 8:05:21 AM
 1class Solution:
 2    def productExceptSelf(self, nums: list[int]) -> list[int]:
-3        prefix=[]
-4        suffix=[]
-5        op=[]
-6        n=len(nums)
-7        prefi=1
-8        suffi=1
-9        for num in nums:
-10            prefix.append(prefi)
-11            prefi*=num
-12        for i in range(n-1,-1,-1):
-13            suffix.append(suffi)
-14            suffi*=nums[i]
-15        for i in range(n):
-16            op.append(prefix[i]*suffix[n-i-1])
-17        return op
-18
-19
-20        
+3        op=[]
+4        n=len(nums)
+5        prefi=1
+6        suffi=1
+7        for num in nums:
+8            op.append(prefi)
+9            prefi*=num
+10        for i in range(n-1,-1,-1):
+11            op[i]*=suffi
+12            suffi*=nums[i]
+13        return op
+14
+15
+16        
