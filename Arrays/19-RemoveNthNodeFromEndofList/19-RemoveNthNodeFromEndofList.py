@@ -1,4 +1,4 @@
-# Last updated: 9/23/2026, 4:59:10 PM
+# Last updated: 12/18/2026, 6:17:45 PM
 1# Definition for singly-linked list.
 2# class ListNode:
 3#     def __init__(self, val=0, next=None):
@@ -6,18 +6,19 @@
 5#         self.next = next
 6class Solution:
 7    def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
-8        dummy=ListNode(0,head)
-9        slow=dummy
-10        fast=head
-11
-12        for i in range(n):
-13            fast=fast.next
-14
-15        while fast is not None:
-16            slow=slow.next
-17            fast=fast.next
-18
-19        slow.next=slow.next.next
+8        dummy=ListNode(0)
+9        dummy.next=head
+10        slow=dummy
+11        fast=dummy
+12        i=0
+13        while i<n:
+14            fast=fast.next 
+15            i+=1
+16
+17        while fast.next:
+18            slow=slow.next
+19            fast=fast.next
 20
-21        return dummy.next
-22        
+21        slow.next=slow.next.next
+22
+23        return dummy.next
