@@ -1,4 +1,4 @@
-# Last updated: 12/19/2026, 12:59:55 PM
+# Last updated: 12/19/2026, 1:00:38 PM
 1# Definition for a binary tree node.
 2# class TreeNode:
 3#     def __init__(self, val=0, left=None, right=None):
@@ -7,13 +7,13 @@
 6#         self.right = right
 7class Solution:
 8    def levelOrder(self, root: TreeNode | None) -> list[list[int]]:
-9        queue=[]
-10        queue.append(root)
-11        op=[]
-12
-13        if not root:
-14            return []
-15        
+9        if not root:
+10            return []
+11            
+12        queue=[]
+13        queue.append(root)
+14        op=[]
+15
 16        while queue:
 17            n=len(queue)
 18            level=[]
